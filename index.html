@@ -168,6 +168,110 @@
             letter-spacing: 1px;
         }
 
+        .edit-dividend-btn {
+            background: white;
+            color: var(--morandi-warm-gray);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .edit-dividend-btn:hover {
+            background: var(--morandi-cream);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .coefficient-input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: var(--morandi-cream);
+            border-radius: 8px;
+        }
+
+        .coefficient-input-group label {
+            min-width: 80px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .coefficient-input-group input {
+            flex: 1;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        .coefficient-input-group input:focus {
+            border-color: var(--morandi-sage);
+            outline: none;
+        }
+
         sup, sub {
             font-size: 0.7em;
         }
@@ -364,8 +468,8 @@
         }
 
         .result-item {
-            margin-bottom: 15px;
-            font-size: 1.1em;
+            margin-bottom: 10px;
+            font-size: 0.95em;
         }
 
         .result-item sup {
@@ -375,19 +479,19 @@
         .result-label {
             font-weight: bold;
             color: var(--morandi-sage);
-            margin-right: 10px;
+            margin-right: 8px;
         }
 
         .result-value {
             color: #333;
-            font-size: 1.2em;
+            font-size: 1em;
             font-weight: bold;
         }
 
         .history-container {
             background: var(--morandi-cream);
             border-radius: 12px;
-            padding: 20px;
+            padding: 15px;
             max-height: 600px;
             overflow-y: auto;
             min-width: 300px;
@@ -397,17 +501,17 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .history-item {
             background: white;
-            padding: 12px 15px;
+            padding: 10px 12px;
             border-radius: 8px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             border-left: 4px solid var(--morandi-sage);
-            font-size: 0.95em;
-            line-height: 1.8;
+            font-size: 0.85em;
+            line-height: 1.6;
         }
 
         .history-item sup {
@@ -562,7 +666,7 @@
         }
 
         .newton-result {
-            padding: 12px;
+            padding: 10px;
             background: white;
             border-radius: 8px;
             border-left: 4px solid var(--morandi-sage);
@@ -571,24 +675,24 @@
         .newton-result-label {
             font-weight: bold;
             color: var(--morandi-sage);
-            font-size: 0.85em;
-            margin-bottom: 5px;
+            font-size: 0.8em;
+            margin-bottom: 4px;
         }
 
         .newton-result-value {
-            font-size: 1em;
+            font-size: 0.9em;
             color: #333;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .transfer-btn {
             background: var(--morandi-soft-blue);
             color: white;
             border: none;
-            padding: 6px 15px;
+            padding: 5px 12px;
             border-radius: 6px;
             cursor: pointer;
-            font-size: 0.85em;
+            font-size: 0.8em;
             margin-top: 8px;
             transition: all 0.3s ease;
             width: 100%;
@@ -646,15 +750,105 @@
             }
 
             .container {
-                padding: 20px;
+                padding: 15px;
             }
 
             .polynomial {
-                font-size: 1.3em;
+                font-size: 1.2em;
+            }
+            
+            .polynomial-display {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+            
+            .edit-dividend-btn {
+                width: 100%;
+                padding: 12px;
             }
 
             .divisor-options {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .left-panel {
+                order: 2;
+                margin-top: 20px;
+            }
+            
+            .right-panel {
+                order: 1;
+            }
+            
+            .history-container {
+                max-height: 400px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 20px;
+            }
+            
+            .coefficient-input-group {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .coefficient-input-group label {
+                min-width: auto;
+            }
+            
+            .coefficient-input-group input {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            .subtitle {
+                font-size: 0.9em;
+            }
+            
+            .polynomial-display h2 {
+                font-size: 1em;
+            }
+            
+            .polynomial {
+                font-size: 1.1em;
+            }
+            
+            .divisor-card {
+                padding: 8px;
+                font-size: 0.9em;
+            }
+            
+            .button {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+            
+            .panel-title {
+                font-size: 1em;
+                padding: 10px;
+            }
+            
+            .section-title {
+                font-size: 0.95em;
+            }
+            
+            .result-item {
+                font-size: 0.85em;
+            }
+            
+            .history-item {
+                font-size: 0.8em;
+                padding: 8px 10px;
             }
         }
     </style>
@@ -674,6 +868,40 @@
         <div class="polynomial-display">
             <h2>被除式 f(x) = </h2>
             <div class="polynomial">2x<sup>4</sup> - 2x<sup>3</sup> - 17x<sup>2</sup> + 5x + 30</div>
+            <button class="edit-dividend-btn" onclick="openDividendEditor()" title="練習模式：自訂被除式">
+                ✏️ 練習模式
+            </button>
+        </div>
+
+        <!-- 被除式編輯器彈窗 -->
+        <div id="dividendEditorModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeDividendEditor()">&times;</span>
+                <h2>🎯 練習模式 - 設定被除式</h2>
+                <p style="color: #666; margin-bottom: 20px;">輸入多項式的各項係數（從最高次項到常數項）</p>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: bold;">
+                        選擇多項式次數：
+                    </label>
+                    <select id="polynomialDegree" onchange="updateCoefficientInputs()" style="padding: 8px; border: 2px solid #ddd; border-radius: 6px; width: 100%; font-size: 1em;">
+                        <option value="2">二次式 (ax² + bx + c)</option>
+                        <option value="3">三次式 (ax³ + bx² + cx + d)</option>
+                        <option value="4" selected>四次式 (ax⁴ + bx³ + cx² + dx + e)</option>
+                        <option value="5">五次式</option>
+                        <option value="6">六次式</option>
+                    </select>
+                </div>
+
+                <div id="coefficientInputs" style="margin-bottom: 20px;">
+                    <!-- 動態生成的係數輸入框 -->
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button class="button secondary" onclick="closeDividendEditor()">取消</button>
+                    <button class="button" onclick="applyCustomDividend()">✓ 確定</button>
+                </div>
+            </div>
         </div>
 
         <!-- 傳統模式 -->
@@ -974,9 +1202,13 @@
         let history = [];
         let currentResult = null;
         
+        // 被除式設定（默認值）
+        let customDividend = [2, -2, -17, 5, 30]; // 默認為 2x⁴ - 2x³ - 17x² + 5x + 30
+        let dividendDegree = 4; // 被除式次數
+        
         // 分解模式變數
         let decompositionStages = {
-            1: { dividend: [2, -2, -17, 5, 30], divisor: null, quotient: null, remainder: null },
+            1: { dividend: [...customDividend], divisor: null, quotient: null, remainder: null },
             2: { dividend: null, divisor: null, quotient: null, remainder: null },
             3: { dividend: null, divisor: null, quotient: null, remainder: null },
             4: { dividend: null, divisor: null, quotient: null, remainder: null }
@@ -984,6 +1216,97 @@
         let decompositionHistory = []; // 記錄每一步的分解式
         let selectedDivisorsForSubmit = []; // 當前選擇的除式組合
         let currentStageIndex = 1; // 當前處理的階段
+
+        // ========== 被除式管理函數 ==========
+        // 獲取當前被除式係數
+        function getDividendCoefficients() {
+            return [...customDividend];
+        }
+
+        // 獲取被除式顯示字串
+        function getDividendDisplayString() {
+            return formatPolynomial(customDividend, dividendDegree);
+        }
+
+        // 設定新的被除式
+        function setCustomDividend(coeffs) {
+            customDividend = [...coeffs];
+            dividendDegree = coeffs.length - 1;
+            
+            // 更新顯示
+            const polyDisplay = document.querySelector('.polynomial');
+            if (polyDisplay) {
+                polyDisplay.innerHTML = formatPolynomial(coeffs, dividendDegree);
+            }
+            
+            // 更新分解模式的初始被除式
+            decompositionStages[1].dividend = [...coeffs];
+            
+            // 清除當前計算結果和歷史
+            reset();
+            resetDecompositionMode();
+        }
+
+        // ========== 練習模式函數 ==========
+        function openDividendEditor() {
+            document.getElementById('dividendEditorModal').style.display = 'block';
+            updateCoefficientInputs();
+        }
+
+        function closeDividendEditor() {
+            document.getElementById('dividendEditorModal').style.display = 'none';
+        }
+
+        function updateCoefficientInputs() {
+            const degree = parseInt(document.getElementById('polynomialDegree').value);
+            const container = document.getElementById('coefficientInputs');
+            container.innerHTML = '';
+
+            const powers = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶'];
+            const powerLabels = ['', 'x', 'x²', 'x³', 'x⁴', 'x⁵', 'x⁶'];
+
+            for (let i = 0; i <= degree; i++) {
+                const power = degree - i;
+                const div = document.createElement('div');
+                div.className = 'coefficient-input-group';
+                
+                const label = document.createElement('label');
+                label.textContent = power === 0 ? '常數項' : powerLabels[power] + ' 係數';
+                
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.id = `coeff_${power}`;
+                input.value = customDividend[i] || 0;
+                input.step = '0.1';
+                input.placeholder = '0';
+                
+                div.appendChild(label);
+                div.appendChild(input);
+                container.appendChild(div);
+            }
+        }
+
+        function applyCustomDividend() {
+            const degree = parseInt(document.getElementById('polynomialDegree').value);
+            const coeffs = [];
+
+            for (let i = degree; i >= 0; i--) {
+                const input = document.getElementById(`coeff_${i}`);
+                const value = parseFloat(input.value) || 0;
+                coeffs.push(value);
+            }
+
+            // 檢查最高次項係數不為0
+            if (Math.abs(coeffs[0]) < 0.0001) {
+                alert('最高次項係數不能為 0！');
+                return;
+            }
+
+            setCustomDividend(coeffs);
+            closeDividendEditor();
+            
+            alert('被除式已更新！現在可以開始練習了。');
+        }
 
         // 模式切換
         function switchMode(mode) {
@@ -1105,20 +1428,53 @@
                 .map(d => '(' + d + ')')
                 .join(' × ');
 
-            // 執行除法
-            const result = polynomialDivision(stageData.dividend, combinedDivisor);
+            // 檢查除式次數
+            const dividendDegree = stageData.dividend.length - 1;
+            const divisorDegree = combinedDivisor.length - 1;
             
-            // 儲存結果
-            stageData.divisor = combinedDivisorStr;
+            let result;
+            if (divisorDegree > dividendDegree) {
+                // 除式次數高於被除式，商式為0，餘式為被除式
+                result = {
+                    quotient: [0],
+                    remainder: [...stageData.dividend]
+                };
+            } else if (divisorDegree === dividendDegree) {
+                // 除式次數等於被除式
+                const leadCoeffRatio = stageData.dividend[0] / combinedDivisor[0];
+                const product = combinedDivisor.map(c => c * leadCoeffRatio);
+                const remainder = stageData.dividend.map((c, i) => c - (product[i] || 0));
+                
+                // 移除前導零
+                while (remainder.length > 1 && Math.abs(remainder[0]) < 0.0001) {
+                    remainder.shift();
+                }
+                if (remainder.length === 0 || remainder.every(c => Math.abs(c) < 0.0001)) {
+                    remainder.length = 1;
+                    remainder[0] = 0;
+                }
+                
+                result = {
+                    quotient: [leadCoeffRatio],
+                    remainder: remainder
+                };
+            } else {
+                // 正常多項式除法
+                result = polynomialDivision(stageData.dividend, combinedDivisor);
+            }
+            
+            // 儲存結果 - 同時保存原始和格式化版本
+            stageData.divisor = combinedDivisorStr;  // 原始版本（無 HTML 標籤）
+            stageData.divisorFormatted = combinedDivisorStr.replace(/x²/g, 'x<sup>2</sup>').replace(/x³/g, 'x<sup>3</sup>');  // 格式化版本
             stageData.quotient = result.quotient;
             stageData.remainder = result.remainder;
             
             // 顯示結果
-            const dividendDegree = stageData.dividend.length - 1;
-            const quotientDegree = result.quotient.length - 1;
+            const quotientDegree = Math.max(0, dividendDegree - divisorDegree);
             const quotientStr = formatPolynomial(result.quotient, quotientDegree);
             
-            const remainderMaxDegree = combinedDivisor.length - 2;
+            // 修正：餘式次數應該是餘式本身的長度-1
+            const remainderMaxDegree = result.remainder.length - 1;
             const remainderStr = formatPolynomial(result.remainder, remainderMaxDegree);
             
             document.getElementById(`quotient${currentStageIndex}`).innerHTML = quotientStr;
@@ -1277,18 +1633,29 @@
             
             for (let i = 0; i <= currentStepIndex; i++) {
                 if (decompositionStages[i + 1] && decompositionStages[i + 1].divisor) {
-                    const divisor = decompositionStages[i + 1].divisor;
+                    // 使用格式化後的除式（包含 HTML 標籤）
+                    const divisor = decompositionStages[i + 1].divisorFormatted || 
+                                   decompositionStages[i + 1].divisor.replace(/x²/g, 'x<sup>2</sup>').replace(/x³/g, 'x<sup>3</sup>');
                     // 提取所有括號內容
                     let depth = 0;
                     let currentDiv = '';
+                    let inTag = false;  // 追蹤是否在 HTML 標籤內
                     
                     for (let j = 0; j < divisor.length; j++) {
                         const char = divisor[j];
-                        if (char === '(') {
+                        
+                        // 追蹤 HTML 標籤
+                        if (char === '<') {
+                            inTag = true;
+                            if (depth > 0) currentDiv += char;
+                        } else if (char === '>') {
+                            inTag = false;
+                            if (depth > 0) currentDiv += char;
+                        } else if (char === '(' && !inTag) {
                             if (depth === 0) currentDiv = '(';
                             else currentDiv += char;
                             depth++;
-                        } else if (char === ')') {
+                        } else if (char === ')' && !inTag) {
                             depth--;
                             currentDiv += char;
                             if (depth === 0) {
@@ -1321,16 +1688,20 @@
                 // 如果出現多次，判斷當前是第幾次出現
                 const currentAppearanceIndex = appearances.indexOf(itemIndex);
                 
-                if (currentAppearanceIndex === 0) {
-                    // 第一次出現，不高亮
+                // 從第三次出現開始，所有出現（包括第一次、第二次）都要用新顏色
+                if (appearanceCount >= 3) {
+                    // 第三次以上：淺橙色（更明顯）
+                    return '<span style="background: #FFE4B5; padding: 2px 4px; border-radius: 4px; color: #A8BECD; font-weight: bold;">' + divStr + '</span>';
+                } else if (currentAppearanceIndex === 0) {
+                    // 只出現兩次時：第一次不高亮
                     return '<span style="color: #A8BECD;">' + divStr + '</span>';
                 } else if (currentAppearanceIndex === 1) {
-                    // 第二次出現（第一次重複），用淺黃色
+                    // 只出現兩次時：第二次用淺黃色
                     return '<span style="background: #FFFACD; padding: 2px 4px; border-radius: 4px; color: #A8BECD;">' + divStr + '</span>';
-                } else {
-                    // 第三次以上出現，用淺橙色
-                    return '<span style="background: #FFE4B5; padding: 2px 4px; border-radius: 4px; color: #A8BECD;">' + divStr + '</span>';
                 }
+                
+                // 預設（不應該到這裡）
+                return '<span style="color: #A8BECD;">' + divStr + '</span>';
             }
             
             // 輔助函數：給商式著色
@@ -1348,32 +1719,39 @@
                     const appearances = divisorAppearances[divisor];
                     if (appearances.length > 1) {
                         // 這個除式有重複
-                        // 提取括號內的內容（去掉外層括號）
-                        const divisorContent = divisor.substring(1, divisor.length - 1);
+                        // 只匹配完整的括號形式，避免部分文字相同就高亮
                         
-                        // 在餘式中查找這個除式（可能有或沒有括號）
-                        const patterns = [
-                            divisor,  // 完整形式 (x-1)
-                            divisorContent  // 無括號形式 x-1
-                        ];
+                        // 創建正則表達式，只匹配完整的括號內容
+                        // 例如：(x-1) 必須以 ( 開頭，) 結尾
+                        const escapedDivisor = divisor
+                            .replace(/\(/g, '\\(')
+                            .replace(/\)/g, '\\)')
+                            .replace(/\+/g, '\\+')
+                            .replace(/\-/g, '\\-')
+                            .replace(/\*/g, '\\*')
+                            .replace(/\^/g, '\\^')
+                            .replace(/</g, '\\<')
+                            .replace(/>/g, '\\>');
                         
-                        for (let pattern of patterns) {
-                            if (colored.includes(pattern)) {
-                                // 判斷高亮顏色（餘式中的都算作後續出現）
-                                const lastAppearanceIndex = appearances[appearances.length - 1];
-                                let highlightColor = '#FFFACD';  // 默認淺黃
-                                
-                                if (appearances.length >= 3) {
-                                    highlightColor = '#FFE4B5';  // 淺橙
-                                }
-                                
-                                // 替換（保留括號）
-                                const escapedPattern = pattern.replace(/[()]/g, '\\$&').replace(/\+/g, '\\+').replace(/\-/g, '\\-');
-                                const regex = new RegExp(escapedPattern, 'g');
-                                colored = colored.replace(regex, 
-                                    '<span style="background: ' + highlightColor + '; padding: 2px 4px; border-radius: 4px; color: #C9ADA7;">' + pattern + '</span>');
-                                break;
+                        const regex = new RegExp(escapedDivisor, 'g');
+                        
+                        // 檢查是否存在這個完整的除式
+                        if (regex.test(colored)) {
+                            // 判斷高亮顏色
+                            let highlightColor = '#FFFACD';  // 默認淺黃
+                            let fontWeight = 'normal';
+                            
+                            if (appearances.length >= 3) {
+                                highlightColor = '#FFE4B5';  // 淺橙（更明顯）
+                                fontWeight = 'bold';
                             }
+                            
+                            // 重置 regex（因為 test 會移動指針）
+                            const replaceRegex = new RegExp(escapedDivisor, 'g');
+                            
+                            // 替換完整的括號形式
+                            colored = colored.replace(replaceRegex, 
+                                '<span style="background: ' + highlightColor + '; padding: 2px 4px; border-radius: 4px; color: #C9ADA7; font-weight: ' + fontWeight + ';">' + divisor + '</span>');
                         }
                     }
                 }
@@ -1623,7 +2001,7 @@
 
         function resetDecompositionMode() {
             decompositionStages = {
-                1: { dividend: [2, -2, -17, 5, 30], divisor: null, quotient: null, remainder: null },
+                1: { dividend: getDividendCoefficients(), divisor: null, quotient: null, remainder: null },
                 2: { dividend: null, divisor: null, quotient: null, remainder: null },
                 3: { dividend: null, divisor: null, quotient: null, remainder: null },
                 4: { dividend: null, divisor: null, quotient: null, remainder: null }
@@ -1837,7 +2215,25 @@
             let quotient = [];
             let remainder = [...dividend];
             
-            while (remainder.length >= divisor.length && Math.abs(remainder[0]) > 0.0001) {
+            // 持續除法直到餘式次數 < 除式次數
+            while (true) {
+                // 每次循環開始時先移除前導零
+                while (remainder.length > 0 && Math.abs(remainder[0]) < 0.0001) {
+                    remainder.shift();
+                }
+                
+                // 檢查是否還能繼續除
+                if (remainder.length === 0) {
+                    remainder = [0];
+                    break;
+                }
+                
+                if (remainder.length < divisor.length) {
+                    // 餘式次數 < 除式次數，停止
+                    break;
+                }
+                
+                // 執行一步除法
                 const coef = remainder[0] / divisor[0];
                 quotient.push(coef);
                 
@@ -1847,11 +2243,6 @@
                 remainder.shift();
             }
             
-            while (remainder.length > 0 && Math.abs(remainder[0]) < 0.0001) {
-                remainder.shift();
-            }
-            
-            if (remainder.length === 0) remainder = [0];
             if (quotient.length === 0) quotient = [0];
             
             return { quotient, remainder };
@@ -1924,9 +2315,9 @@
             }
 
             // 被除式
-            const dividend = [2, -2, -17, 5, 30];
+            const dividend = getDividendCoefficients();
             
-            // 檢查除式次數是否超過被除式
+            // 檢查除式次數是否大於等於被除式
             const dividendDegree = dividend.length - 1;
             const divisorDegree = combinedDivisor.length - 1;
             
@@ -1937,14 +2328,35 @@
                     quotient: [0],
                     remainder: [...dividend]
                 };
+            } else if (divisorDegree === dividendDegree) {
+                // 除式次數等於被除式
+                const leadCoeffRatio = dividend[0] / combinedDivisor[0];
+                const product = combinedDivisor.map(c => c * leadCoeffRatio);
+                const remainder = dividend.map((c, i) => c - (product[i] || 0));
+                
+                // 移除前導零
+                while (remainder.length > 1 && Math.abs(remainder[0]) < 0.0001) {
+                    remainder.shift();
+                }
+                if (remainder.length === 0 || remainder.every(c => Math.abs(c) < 0.0001)) {
+                    remainder.length = 1;
+                    remainder[0] = 0;
+                }
+                
+                result = {
+                    quotient: [leadCoeffRatio],
+                    remainder: remainder
+                };
             } else {
-                // 多項式除法
+                // 正常多項式除法
                 result = polynomialDivision(dividend, combinedDivisor);
             }
             
             const quotientDegree = Math.max(0, dividendDegree - divisorDegree);
             const quotientStr = formatPolynomial(result.quotient, quotientDegree);
-            const remainderDegree = Math.min(dividendDegree, divisorDegree - 1);
+            
+            // 修正：餘式次數應該是餘式本身的長度-1，而不是用除式次數計算
+            const remainderDegree = result.remainder.length - 1;
             const remainderStr = formatPolynomial(result.remainder, remainderDegree);
             
             // 組合除式顯示
@@ -1965,8 +2377,9 @@
             document.getElementById('resultQuotient').innerHTML = quotientStr;
             document.getElementById('resultRemainder').innerHTML = remainderStr;
             
-            // 除法原理公式
-            const divisionFormula = `2x<sup>4</sup> - 2x<sup>3</sup> - 17x<sup>2</sup> + 5x + 30 = ${combinedDivisorStr} × (${quotientStr}) + (${remainderStr})`;
+            // 除法原理公式 - 使用動態被除式
+            const dividendStr = getDividendDisplayString();
+            const divisionFormula = `${dividendStr} = ${combinedDivisorStr} × (${quotientStr}) + (${remainderStr})`;
             document.getElementById('divisionFormula').innerHTML = divisionFormula;
             
             // 顯示結果
@@ -1994,8 +2407,9 @@
             
             const { selectedDivisors, quotientStr, remainderStr } = currentResult;
             
-            // 生成牛頓展開式
-            let newtonFormula = 'f(x) = 2x<sup>4</sup> - 2x<sup>3</sup> - 17x<sup>2</sup> + 5x + 30<br><br>';
+            // 生成牛頓展開式 - 使用動態被除式
+            const dividendStr = getDividendDisplayString();
+            let newtonFormula = `f(x) = ${dividendStr}<br><br>`;
             newtonFormula += '= ';
             
             // 展開每個因式
@@ -2054,6 +2468,9 @@
             const box = document.getElementById('explanationBox');
             let html = '<h3>💡 解題說明</h3>';
             
+            // 獲取當前被除式顯示
+            const dividendStr = getDividendDisplayString();
+            
             html += `
                 <p>使用<strong>多項式長除法</strong>進行計算</p>
                 <div class="step">
@@ -2070,7 +2487,7 @@
                 </div>
                 <div class="step">
                     <strong>驗證：</strong>f(x) = g(x) × q(x) + r(x)<br>
-                    x<sup>4</sup> - 5x<sup>3</sup> + 5x<sup>2</sup> + 5x - 6 = ${divisor} × (${quotient}) + (${remainder}) ✓
+                    ${dividendStr} = ${divisor} × (${quotient}) + (${remainder}) ✓
                 </div>
             `;
             
@@ -2177,12 +2594,15 @@
                 return;
             }
             
+            // 獲取當前被除式顯示
+            const dividendStr = getDividendDisplayString();
+            
             let html = '';
             history.forEach((item) => {
                 html += `
                     <div class="history-item">
                         <div class="history-equation">
-                            x<sup>4</sup> - 5x<sup>3</sup> + 5x<sup>2</sup> + 5x - 6 = 
+                            ${dividendStr} = 
                             <span class="history-divisor">${item.divisor}</span> <span style="color: #666;">×</span> 
                             <span class="history-quotient">(<span>${item.quotient}</span>)</span> <span style="color: #666;">+</span> 
                             <span class="history-remainder">(<span>${item.remainder}</span>)</span>
